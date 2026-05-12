@@ -1,0 +1,5 @@
+@media print {
+    .header, .controls, .shift-card__delete, .btn { display: none !important; }
+    .calendar { box-shadow: none; border: 1px solid #000; }
+    .shift-card { border: 1px solid #333; box-shadow: none; }
+}

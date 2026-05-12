@@ -1,0 +1,90 @@
+.shift-card {
+    background: var(--color-shift-bg);
+    border: 1px solid var(--color-shift-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    margin: 4px 0;
+    font-size: 0.85rem;
+    cursor: grab;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--duration-normal) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+.shift-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--color-primary);
+    border-radius: 2px;
+}
+
+.shift-card:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+}
+
+.shift-card:active { cursor: grabbing; transform: scale(0.98); }
+
+.shift-card__time {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.shift-card__employee {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.shift-card__delete {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    background: var(--color-danger-light);
+    border: none;
+    border-radius: var(--radius-full);
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all var(--duration-fast) var(--ease-bounce);
+}
+
+.shift-card:hover .shift-card__delete {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.shift-card__delete:hover {
+    background: var(--color-danger);
+    color: #fff;
+}
+
+.shift-card--conflict {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: #fca5a5;
+}
+.shift-card--conflict::before { background: var(--color-danger); }
+
+.shift-card--overtime {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fcd34d;
+}
+.shift-card--overtime::before { background: var(--color-warning); }
+
+@media (max-width: 768px) {
+    .shift-card { margin: 2px 0; }
+}

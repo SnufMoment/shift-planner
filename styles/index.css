@@ -1,0 +1,18 @@
+@import '../common/variables.css';
+@import '/common/reset.css';
+@import '/common/scrollbar.css';
+@import '/common/animations.css';
+
+@import '/blocks/header/header.css';
+@import '/blocks/button/button.css';
+@import '/blocks/layout/layout.css';
+@import '/blocks/controls/controls.css';
+@import '/blocks/calendar/calendar.css';
+@import '/blocks/shift-card/shift-card.css';
+@import '/blocks/modal/modal.css';
+@import '/blocks/toast/toast.css';
+@import '/blocks/empty-state/empty-state.css';
+@import '/blocks/spinner/spinner.css';
+@import '/blocks/footer/footer.css';
+
+@import '/common/print.css';

@@ -1,0 +1,137 @@
+.footer {
+    flex-shrink: 0;
+    background: var(--color-header-bg);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-md) var(--spacing-lg);
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.85rem;
+}
+
+.footer__container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.footer__content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.footer__logo {
+    font-size: 1.2rem;
+}
+
+.footer__university {
+    letter-spacing: 0.02em;
+}
+
+.footer__info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-muted);
+}
+
+.footer__copyright {
+    font-weight: 500;
+}
+
+.footer__separator {
+    opacity: 0.6;
+}
+
+.footer__author,
+.footer__project {
+    color: var(--color-text-secondary);
+}
+
+.footer__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-muted);
+}
+
+.footer__version {
+    background: var(--color-primary-dark);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.footer__divider {
+    opacity: 0.4;
+}
+
+.footer__link {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    transition: color var(--duration-fast);
+}
+
+.footer__link:hover {
+    color: var(--color-text-inverse);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .footer__container {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+
+    .footer__content {
+        justify-content: center;
+        gap: var(--spacing-md);
+    }
+
+    .footer__info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.8rem;
+    }
+
+    .footer__brand {
+        font-size: 0.95rem;
+    }
+
+    .footer__info {
+        gap: 2px;
+    }
+
+    .footer__separator {
+        display: none;
+    }
+}
+
+[data-theme="dark"] .footer {
+    background: linear-gradient(135deg, #020617 0%, #1e293b 100%);
+    border-top-color: var(--color-border-light);
+}
+
+[data-theme="dark"] .footer__link:hover {
+    color: var(--color-primary);
+}

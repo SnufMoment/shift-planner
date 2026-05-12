@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планирование смен персонала</title>
+  <link rel="stylesheet" href="/styles/index.css">
+</head>
+<body>
+<header class="header">
+  <h1 class="header__title">Планировщик смен</h1>
+  <div class="header__actions">
+    <button class="btn btn--icon header__theme-btn" id="themeToggle" title="Переключить тему">🌓</button>
+    <button class="btn btn--primary header__btn" id="addShiftBtn">+ Добавить смену</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="controls">
+    <div class="controls__filter">
+      <label for="employeeFilter" class="controls__label">Сотрудник:</label>
+      <input type="text" id="employeeFilter" class="controls__input" placeholder="Все или фамилия...">
+    </div>
+    <div class="controls__navigation">
+      <button class="btn btn--icon" id="prevWeek">← Назад</button>
+      <span class="controls__period" id="currentPeriod">Загрузка...</span>
+      <button class="btn btn--icon" id="nextWeek">Вперёд →</button>
+    </div>
+  </section>
+
+  <section class="calendar" id="calendar">
+    <div class="calendar__grid" id="calendarGrid"></div>
+  </section>
+</main>
+
+<dialog class="modal" id="shiftModal">
+  <form class="modal__form" id="shiftForm">
+    <div class="modal__header">
+      <h2 class="modal__title">Смена</h2>
+    </div>
+    <input type="hidden" name="id" id="shiftId">
+
+    <label class="modal__label">
+      Сотрудник
+      <input type="text" class="modal__input" name="employee" required placeholder="Иванов И.И.">
+    </label>
+
+    <div class="modal__group">
+      <label class="modal__label">
+        Тип графика
+        <select name="scheduleType" class="modal__input">
+          <option value="once">Однократная смена</option>
+          <option value="2/2">2 через 2</option>
+          <option value="5/2">5 через 2</option>
+          <option value="1/1">1 через 1</option>
+        </select>
+      </label>
+      <label class="modal__label modal__weeks-group modal__group--hidden">
+        Период (недель)
+        <input type="number" class="modal__input" name="weeks" min="1" max="12" value="4">
+      </label>
+    </div>
+
+    <label class="modal__label">
+      Дата начала
+      <input type="date" class="modal__input" name="date" required>
+    </label>
+
+    <div class="modal__row">
+      <label class="modal__label modal__label--half">
+        Начало
+        <input type="time" class="modal__input" name="start" required>
+      </label>
+      <label class="modal__label modal__label--half">
+        Конец
+        <input type="time" class="modal__input" name="end" required>
+      </label>
+    </div>
+
+    <div class="modal__actions">
+      <button type="button" class="btn btn--secondary" id="closeModal">Отмена</button>
+      <button type="submit" class="btn btn--primary">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__content">
+      <div class="footer__brand">
+        <span class="footer__university">РТУ МИРЭА</span>
+      </div>
+      <div class="footer__info">
+        <span class="footer__copyright">&copy; 2026</span>
+        <span class="footer__separator">•</span>
+        <span class="footer__author">Тарасенко А.Ю., ИКБО-14-24</span>
+        <span class="footer__separator">•</span>
+        <span class="footer__project">Курсовая работа</span>
+      </div>
+    </div>
+    <div class="footer__meta">
+      <span class="footer__version">v1.0</span>
+      <span class="footer__divider">|</span>
+      <a href="https://github.com/SnufMoment" target="_blank" class="footer__link" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+
+<script type="module" src="blocks/app/app.js"></script>
+</body>
+</html>

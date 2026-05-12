@@ -1,0 +1,11 @@
+.main {
+    flex: 1 0 auto;
+    max-width: 1320px;
+    margin: var(--spacing-xl) auto;
+    padding: 0 var(--spacing-lg);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .main { margin: var(--spacing-md) auto; padding: 0 var(--spacing-sm); }
+}

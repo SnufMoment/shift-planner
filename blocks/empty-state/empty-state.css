@@ -1,0 +1,22 @@
+.empty-state {
+    grid-column: 1 / -1;
+    padding: var(--spacing-2xl);
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.empty-state__icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.6;
+}
+
+.empty-state__text {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.empty-state__subtext {
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+}
